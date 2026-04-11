@@ -120,16 +120,17 @@ class Request
      * Execute a GET request
      *
      * @param  string $url
+     * @param  array  $options
      * @return string
      */
-    public function get(string $url)
+    public function get(string $url, array $options = [])
     {
         if (CacheHelper::has($url)) {
             return CacheHelper::get($url);
         }
 
         try {
-            $content = $this->client->get($url)->getBody()->getContents();
+            $content = $this->client->get($url, $options)->getBody()->getContents();
         } catch (Exception $e) {
             Server::server()->logger()->error(
                 __METHOD__ . ':failure',

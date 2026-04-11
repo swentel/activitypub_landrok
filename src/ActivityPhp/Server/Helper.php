@@ -77,9 +77,10 @@ abstract class Helper
      *
      * @param  string    $url
      * @param  float|int $timeout
+     * @param  array     $options
      * @return array
      */
-    public static function fetch($url, $timeout = 10.0)
+    public static function fetch($url, $timeout = 10.0, array $options = [])
     {
         return Util::decodeJson(
            (new HttpRequest($timeout))
@@ -87,7 +88,7 @@ abstract class Helper
                     Server::server()->config('http')->get('retries'),
                     Server::server()->config('http')->get('sleep')
                 )
-                ->get($url)
+                ->get($url, $options)
         );
     }
 }
