@@ -166,7 +166,7 @@ class Request
                     ['url' => $url]
                 );
                 sleep($this->sleepBeforeRetry);
-                return $this->get($url);
+                return $this->get($url, $options);
             }
 
             throw new Exception($e->getMessage());
