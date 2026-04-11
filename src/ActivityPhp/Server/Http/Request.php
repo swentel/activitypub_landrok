@@ -64,6 +64,13 @@ class Request
     protected $retryCounter = 0;
 
     /**
+     * HTTP options
+     *
+     * @var array
+     */
+    protected static $options = [];
+
+    /**
      * Set HTTP client
      *
      * @param float|int $timeout
@@ -117,6 +124,16 @@ class Request
     }
 
     /**
+     * Set HTTP options
+     *
+     * @param array $options
+     */
+    public static function setOptions(array $options)
+    {
+        self::$options = $options;
+    }
+
+    /**
      * Execute a GET request
      *
      * @param  string $url
@@ -127,6 +144,10 @@ class Request
     {
         if (CacheHelper::has($url)) {
             return CacheHelper::get($url);
+        }
+
+        if (empty($options)) {
+            $options = self::$options;
         }
 
         try {
