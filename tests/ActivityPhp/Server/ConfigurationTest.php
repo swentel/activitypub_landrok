@@ -44,4 +44,19 @@ class ConfigurationTest extends TestCase
 
         $config->getConfig('https');
     }
+
+    /**
+     * Check a call of set() on a configuration key.
+     */
+    public function testSetter()
+    {
+        $server = new server();
+
+        $server->config('http')->set('headers', ['X-Test' => 'test']);
+
+        $this->assertEquals(
+            ['X-Test' => 'test'],
+            $server->config('http')->get('headers')
+        );
+    }
 }

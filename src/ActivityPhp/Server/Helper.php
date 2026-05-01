@@ -11,10 +11,7 @@
 
 namespace ActivityPhp\Server;
 
-use DateTime;
 use Exception;
-use DateInterval;
-use ActivityPhp\Type;
 use ActivityPhp\Server;
 use ActivityPhp\Type\Util;
 use ActivityPhp\Server\Http\Request as HttpRequest;
@@ -77,18 +74,17 @@ abstract class Helper
      *
      * @param  string    $url
      * @param  float|int $timeout
-     * @param  array     $options
      * @return array
      */
-    public static function fetch($url, $timeout = 10.0, array $options = [])
+    public static function fetch($url, $timeout = 10.0)
     {
         return Util::decodeJson(
-           (new HttpRequest($timeout))
+           (new HttpRequest($timeout, Server::server()->config('http.agent'), Server::server()->config('http.headers')))
                 ->setMaxRetries(
                     Server::server()->config('http')->get('retries'),
                     Server::server()->config('http')->get('sleep')
                 )
-                ->get($url, $options)
+                ->get($url)
         );
     }
 }

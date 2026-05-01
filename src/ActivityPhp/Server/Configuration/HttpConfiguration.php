@@ -40,6 +40,11 @@ class HttpConfiguration extends AbstractConfiguration
     protected $sleep = 5;
 
     /**
+     * @var array HTTP headers to send with each request
+     */
+    protected $headers = [];
+
+    /**
      * Dispatch configuration parameters
      *
      * @param array $params

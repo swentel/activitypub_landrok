@@ -64,24 +64,22 @@ class Request
     protected $retryCounter = 0;
 
     /**
-     * HTTP options
-     *
-     * @var array
-     */
-    protected static $options = [];
-
-    /**
      * Set HTTP client
      *
      * @param float|int $timeout
      * @param string $agent
+     * @param array $extra_headers
      */
-    public function __construct($timeout = 10.0, $agent = '')
+    public function __construct($timeout = 10.0, $agent = '', $extra_headers = [])
     {
         $headers = ['Accept' => self::HTTP_HEADER_ACCEPT];
 
         if ($agent) {
             $headers['User-Agent'] = $agent;
+        }
+
+        if (!empty($extra_headers)) {
+            $headers = array_merge($headers, $extra_headers);
         }
 
         $this->client = new Client([
@@ -124,34 +122,19 @@ class Request
     }
 
     /**
-     * Set HTTP options
-     *
-     * @param array $options
-     */
-    public static function setOptions(array $options)
-    {
-        self::$options = $options;
-    }
-
-    /**
      * Execute a GET request
      *
      * @param  string $url
-     * @param  array  $options
      * @return string
      */
-    public function get(string $url, array $options = [])
+    public function get(string $url)
     {
         if (CacheHelper::has($url)) {
             return CacheHelper::get($url);
         }
 
-        if (empty($options)) {
-            $options = self::$options;
-        }
-
         try {
-            $content = $this->client->get($url, $options)->getBody()->getContents();
+            $content = $this->client->get($url)->getBody()->getContents();
         } catch (Exception $e) {
             Server::server()->logger()->error(
                 __METHOD__ . ':failure',
@@ -166,7 +149,7 @@ class Request
                     ['url' => $url]
                 );
                 sleep($this->sleepBeforeRetry);
-                return $this->get($url, $options);
+                return $this->get($url);
             }
 
             throw new Exception($e->getMessage());

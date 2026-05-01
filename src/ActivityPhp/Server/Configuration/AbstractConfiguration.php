@@ -15,7 +15,7 @@ use Exception;
 
 /**
  * Abstract methods for configurations classes
- */ 
+ */
 abstract class AbstractConfiguration
 {
     /**
@@ -25,7 +25,7 @@ abstract class AbstractConfiguration
     {
         $this->setArray($params);
     }
-    
+
     /**
      * Get a config value
      *
@@ -39,6 +39,26 @@ abstract class AbstractConfiguration
         }
 
         throw new Exception("'$key' parameter does not exist");
+    }
+
+    /**
+     * Set a config value
+     *
+     * @param  string $key
+     * @param  mixed $value
+     */
+    public function set($key, $value) {
+        if (!is_string($key)) {
+            throw new Exception(
+                "Configuration key must be a string"
+            );
+        } elseif (!isset($this->$key) && !property_exists($this, $key)) {
+            throw new Exception(
+                "Configuration parameter '$key' does not exist"
+            );
+        } else {
+            $this->$key = $value;
+        }
     }
 
     /**
@@ -56,7 +76,7 @@ abstract class AbstractConfiguration
             } elseif (!isset($this->$key) && !property_exists($this, $key)) {
                 throw new Exception(
                     "Configuration parameter '$key' does not exist"
-                );                
+                );
             } else {
                 // @todo Should be validated
                 $this->$key = $value;
@@ -64,5 +84,5 @@ abstract class AbstractConfiguration
         }
     }
 
-    
+
 }
